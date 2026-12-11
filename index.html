@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CCF CSP 近年考点与真题索引</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #596579;
+      --line: #dce3ed;
+      --paper: #fff;
+      --canvas: #f3f6fb;
+      --blue: #155eef;
+      --blue-soft: #edf4ff;
+      --green: #067647;
+      --shadow: 0 8px 26px rgb(22 34 56 / 7%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans SC",
+        "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 44px 20px 34px;
+      color: white;
+      background: linear-gradient(120deg, #123b81, #1765d1 65%, #4185ed);
+    }
+    .hero, main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; }
+    header p { max-width: 780px; margin: 0; color: #e4edff; }
+    main { padding: 24px 0 56px; }
+    .notice, .toolbar, .group {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .notice { padding: 16px 18px; margin-bottom: 16px; }
+    .notice strong { color: #9a3412; }
+    .toolbar {
+      position: sticky;
+      top: 8px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      margin-bottom: 22px;
+    }
+    input, select, button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    input, select { width: 100%; padding: 8px 11px; }
+    button { padding: 7px 12px; cursor: pointer; }
+    button:hover, select:hover { border-color: #9bb7ed; }
+    #count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .group { padding: 20px; margin: 0 0 20px; }
+    .group h2 { margin: 0 0 14px; font-size: 22px; }
+    .card {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-top: 11px;
+      background: #fff;
+    }
+    .card[hidden] { display: none; }
+    .card h3 { margin: 0; font-size: 17px; }
+    .match { margin: 4px 0 9px; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      color: #1849a9;
+      background: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 650;
+      vertical-align: 1px;
+    }
+    details {
+      border-top: 1px solid #e8edf4;
+      padding-top: 9px;
+    }
+    summary { color: var(--blue); cursor: pointer; font-weight: 650; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .detail-block { padding: 11px 12px; border-radius: 9px; background: #f7f9fc; }
+    .detail-block b { display: block; margin-bottom: 3px; }
+    .detail-block p { margin: 0; }
+    a { color: var(--blue); }
+    .source-row { margin-top: 10px; font-size: 13px; }
+    .sources { padding: 15px 18px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .sources p { margin: 5px 0; }
+    .empty { display: none; padding: 20px; color: var(--muted); text-align: center; }
+    footer { padding: 0 16px 28px; color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 700px) {
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar input { grid-column: 1 / -1; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .group { padding: 14px; }
+      .hero, main { width: min(100% - 22px, 1120px); }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      header { padding: 18px; color: black; background: white; border-bottom: 2px solid #333; }
+      header p { color: #333; }
+      .toolbar, .source-row, footer { display: none; }
+      main { width: 100%; padding: 12px 0; }
+      .notice, .group, .sources { box-shadow: none; break-inside: avoid; }
+      details > * { display: block !important; }
+      summary { color: black; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>CCF CSP 近年考点与真题索引</h1>
+      <p>按实现能力、基础算法、进阶题型整理。覆盖公开索引中 2019 年 12 月至 2026 年 5 月可核对的场次；考点卡片可展开查看真题梗概、解题思路和答案要点。</p>
+    </div>
+  </header>
+  <main>
+    <aside class="notice">
+      <strong>题面版权说明：</strong>这里不逐字转载完整真题。每题提供原创梗概、解题思路和答案要点，并尽可能链接到公开题面入口；如链接不可用，可按场次和题号在官方题库或公开题解项目中查找。答案要点用于学习核对，不替代原题的完整输入输出约束。
+    </aside>
+    <section class="toolbar" aria-label="考点筛选工具">
+      <input id="search" type="search" placeholder="搜索考点、题号、题名或算法…" aria-label="搜索考点">
+      <select id="category" aria-label="按分类筛选">
+        <option value="">全部分类</option>
+        <option value="实现、模拟与数据处理">实现、模拟与数据处理</option>
+        <option value="常用算法与代码模板">常用算法与代码模板</option>
+        <option value="进阶题型与考场技巧">进阶题型与考场技巧</option>
+      </select>
+      <button id="toggle" type="button">全部展开</button>
+      <span id="count" aria-live="polite"></span>
+    </section>
+    <div id="content"></div>
+    <p id="empty" class="empty">没有找到匹配的考点。</p>
+    <section class="sources">
+      <h2>资料来源与使用</h2>
+      <p><a href="https://github.com/BorderRegion/CCF_CSP_HandBook">CCF CSP 考场手册</a>：历年题目索引、近年题目思路和模板库。</p>
+      <p><a href="https://github.com/rucdatascience/CCF-CSP-solutions">CCF-CSP-solutions</a>：多场次 C++ 参考代码，可按年月和题号查阅。</p>
+      <p><a href="https://github.com/CCF-CSP-Project/CSP-Project-with-MkDocs">CCF CSP 历年题目解析项目</a>：历年题目解析入口。</p>
+      <p>真题解法可能因数据范围、子任务和约束不同而变化。先核对原题条件，再选择模板；尤其要检查溢出、复杂度、边界和事件顺序。</p>
+    </section>
+  </main>
+  <footer>单文件网页，可离线打开、浏览器搜索和打印。打印时折叠内容会一并显示。</footer>
+  <script>
+    const entries = [
+      ["实现、模拟与数据处理", "逐项模拟、维护不变量", "202412-1《移动》", "按指令依次尝试更新坐标，越界时忽略该次移动。注意题目对方向与坐标轴的定义。", "逐条读入指令并计算候选位置；合法才提交更新。答案是最终坐标，边界上的拒绝动作不能改变状态。", "https://oj.shumeng.tech/p/CSP202412A", "模拟"],
+      ["实现、模拟与数据处理", "多对象、多操作模拟", "202412-3《缓存模拟》", "模拟分组缓存的读写、命中、装入和淘汰，并维护有效位、脏位及访问次序。", "每个缓存组独立维护 LRU 顺序；命中读写均更新顺序，淘汰脏块先写回再装入。", "https://oj.shumeng.tech/p/CSP202412C", "状态维护"],
+      ["实现、模拟与数据处理", "状态机与事件顺序", "202104-3《DHCP服务器》", "模拟服务器处理客户端请求、租约与过期等状态变化。", "为每个客户端维护地址、租约和状态；按题目规定处理请求类型、时间推进与过期事件，逐步更新状态。", "", "状态机"],
+      ["实现、模拟与数据处理", "字符/数值统计", "202403-1《词频统计》", "统计输入中各元素出现次数，并按题意输出频数或统计结果。", "建立计数数组或 map，逐项累加；核对计数对象范围、大小写是否区分及输出顺序。", "", "计数"],
+      ["实现、模拟与数据处理", "集合、去重与交并", "202403-2《相似度计算》", "给定两组数据，按集合而非多重集合计算共同元素和总体元素。", "用 set 去重并求交集、并集；相似度的分母分子依题目定义取集合大小。", "", "集合"],
+      ["实现、模拟与数据处理", "排序与自定义比较", "201503-2《数字排序》", "统计数值出现次数，并按频次、数值等规则排序输出。", "先计数，再按频次降序、数值升序比较；比较器必须为严格弱序，不能在相等时随意返回 true。", "", "排序"],
+      ["实现、模拟与数据处理", "矩阵下标与变换", "202406-1《矩阵重塑（其一）》", "根据矩阵维度和元素顺序完成一维、二维位置之间的映射。", "先明确行优先下标关系，再按目标维度映射；单独检查首尾元素和维度不匹配情况。", "", "矩阵"],
+      ["实现、模拟与数据处理", "坐标与几何判断", "202303-1《田地丈量》", "计算矩形与目标区域的重叠面积。", "求横纵方向重叠长度，均为正时面积为两者乘积，否则面积为零；按照题面确认边界语义。", "", "几何"],
+      ["实现、模拟与数据处理", "字符串读取与映射", "202409-2《字符串变换》", "对含空格的字符串执行字符映射，并回答若干次变换后的内容。", "使用 getline；未定义映射按恒等变换处理。多个询问分别从原字符串出发，重复映射可用逐步模拟或有限状态倍增。", "https://oj.shumeng.tech/p/CSP202409B", "字符串"],
+      ["实现、模拟与数据处理", "解析、展开与惰性求值", "202503-3《模板展开》", "变量可以直接保存长度，也可以通过表达式引用其他变量；询问展开后长度。", "不构造巨大字符串。解析依赖表达式后按需递归求长度并取模；自引用赋值要按题意使用赋值前的值。", "https://oj.shumeng.tech/p/CSP202503C", "解析"],
+      ["实现、模拟与数据处理", "编码、位字段与进制转换", "202506-3《消息解码》", "解析定长字段编码的消息，并利用历史消息规则解出字符或代号。", "按位宽切分字段、转换字符集；先用旧历史解当前消息，再更新历史。区分直接收到和推断得到的数据。", "https://oj.shumeng.tech/p/CSP202506C", "位运算"],
+      ["实现、模拟与数据处理", "日期、时间和周期取模", "201812-2《小明放学》", "根据周期信号灯状态和行程时间，累计通过路口所需时间。", "将状态压到统一周期内，用取模定位当前相位，再计算等待与通行时间；小心跨周期边界。", "", "时间"],
+      ["实现、模拟与数据处理", "浮点、舍入与输出格式", "202605-1《银行家舍入》", "将带一位小数的数按银行家舍入规则取整。", "拆分整数部分和小数位；小数位小于 5 向下，大于 5 向上，恰为 5 时取到最近偶数。不要直接用普通四舍五入函数替代。", "https://oj.shumeng.tech/p/CSP202605A", "数值"],
+
+      ["常用算法与代码模板", "一维前缀和", "202112-2《序列查询新解》", "对序列进行分段贡献统计，重复累加相邻区间或数值段的贡献。", "预处理累计量，查询或扫描区间时用前缀差快速得到总和；避免对每段重复遍历。", "", "前缀和"],
+      ["常用算法与代码模板", "二维前缀和", "202104-2《邻域均值》", "对矩阵中多个邻域求平均，并判断其是否满足条件。", "构建二维前缀和；子矩形和用四项容斥，最后除以格子数并按题意比较。", "", "二维数组"],
+      ["常用算法与代码模板", "差分与区间覆盖", "202203-2《出行计划》", "多个时间区间覆盖查询时刻，统计满足条件的计划数。", "将每个区间更新转换成左右端点差分，前缀累加得到每个时刻覆盖数，再答查询。", "", "差分"],
+      ["常用算法与代码模板", "前后缀预处理", "202412-2《梦境巡查》", "移除一个补给点后，快速计算行程所需的最低初始能量。", "把能量变化化为前缀消耗与最低能量需求；预处理前缀和后缀最大值，合并得到去掉某点后的结果。", "https://oj.shumeng.tech/p/CSP202412B", "预处理"],
+      ["常用算法与代码模板", "双指针", "202006-2《稀疏向量》", "两个按下标排序的稀疏向量求点积。", "同时扫描两组非零项；下标相同则乘积累加并同时前进，否则移动下标较小的一侧。复杂度线性于非零项数。", "", "双指针"],
+      ["常用算法与代码模板", "二分答案", "202303-2《垦田计划》", "在允许调整若干任务的条件下，求最小可能的最大完成时间。", "二分候选上界；写 check 判断给定上界能否通过允许的调整达到，并证明可行性随上界单调。", "", "二分"],
+      ["常用算法与代码模板", "01 背包", "202209-2《何以包邮？》", "从若干物品中选择一部分，使总价值达到门槛，同时优化总和。", "用容量或总和作为 DP 状态，每件物品只用一次，容量倒序更新；初始化不可达状态，最终按题意找最优可行值。", "", "动态规划"],
+      ["常用算法与代码模板", "完全背包 / 恰好装满", "202503-2《机器人饲养指南》", "每天可选择某种数量的食物，要求总量恰好达到目标并最大化收益。", "把每种数量视为可重复选的物品，用完全背包容量正序更新；恰好装满状态的初值设为不可达，唯有容量零可达。", "https://oj.shumeng.tech/p/CSP202503B", "动态规划"],
+      ["常用算法与代码模板", "贪心与排序", "202603-2《机器人项目管理》", "在预算约束下安排普通任务与可分割任务以获得最大收益。", "普通任务用 01 背包；可分割任务按收益率排序。枚举预算划分，不能把不可分割任务也按单位收益贪心。", "https://oj.shumeng.tech/p/CSP202603B", "贪心"],
+      ["常用算法与代码模板", "BFS 最短步数", "202506-2《机器人复健指南》", "机器人从起点按马步方向移动，统计指定步数范围内可到达的格子。", "把格子作为状态，八种马步方向建转移，队列按层 BFS；起点计入并用 visited 保证只计一次。", "https://oj.shumeng.tech/p/CSP202506B", "图搜索"],
+      ["常用算法与代码模板", "DFS 与树遍历", "202312-3《树上搜索》", "在树上依据子树信息执行搜索，并按规则删除或保留节点。", "从根 DFS，维护父子关系和子树统计；严格按搜索顺序更新节点状态，确认统计是否包含自身。", "", "树"],
+      ["常用算法与代码模板", "Dijkstra 最短路", "202409-4《通讯延迟》", "在节点与基站之间建立带非负延迟的连接，查询通信最短延迟。", "构造二部图，用邻接表和小根堆跑 Dijkstra；不可达按题面输出特殊结果，覆盖范围边界也要纳入建边条件。", "https://oj.shumeng.tech/p/CSP202409D", "图论"],
+      ["常用算法与代码模板", "拓扑排序", "202009-3《点亮数字人生》", "电路逻辑门依赖输入信号，按依赖关系求各输出值。", "建立有向依赖图并计算入度；拓扑序处理已知输入，若处理点数不足则说明存在环。", "", "图论"],
+      ["常用算法与代码模板", "并查集与最小生成树", "201812-4《数据中心》", "在网络中连接所有节点，并最小化连接成本或满足树结构约束。", "边按权值排序，Kruskal 逐条尝试合并；并查集判断是否连接不同分量，直到选够边。", "", "图论"],
+      ["常用算法与代码模板", "区间 / 划分 DP", "202605-4《石子游戏》", "把序列划分成若干连续段，依据每段胜负信息最大化总得分。", "令 dp[r] 表示处理到位置 r 的最优值，枚举最后一段起点 l，以 dp[l-1] 加上该段贡献转移；奇偶统计按子段自身起点定义。", "https://oj.shumeng.tech/p/CSP202605D", "动态规划"],
+      ["常用算法与代码模板", "树形 DP", "202503-5《收费标准评估》", "树节点权值可正可负，求最大权连通子树，并处理更新。", "以节点为根，dp[u]=a[u]+各子节点 max(0,dp[v])；答案需保证非空连通块。更新题需按约束重算或维护受影响部分。", "https://oj.shumeng.tech/p/CSP202503E", "动态规划"],
+      ["常用算法与代码模板", "状压 DP / 小规模组合搜索", "202312-5《彩色路径》", "在带颜色约束的图中选择满足条件的路径或节点集合。", "颜色数小时用 bitmask 表示已访问集合并设计状态转移；也可按小数据 DFS 验证。状态数随位数指数增长，必须先检查规模。", "", "状态压缩"],
+      ["常用算法与代码模板", "区间数据结构", "202403-5《文件夹合并》", "树形文件夹结构支持合并或移动，并需要快速处理子树相关数据。", "先用 DFS 序把子树转成连续区间；再结合线段树等结构维护区间信息。修改操作必须同步维护结构关系。", "", "线段树"],
+      ["常用算法与代码模板", "堆、集合与动态维护", "202403-4《十滴水》", "多个位置发生连锁爆裂，需要反复处理当前待执行事件。", "用 set、队列或优先队列维护活动位置和事件顺序；每次爆裂后只更新受影响对象，避免每轮扫描全体。", "", "数据结构"],
+      ["常用算法与代码模板", "缓存与 LRU 顺序维护", "202412-3《缓存模拟》", "缓存组按最近最少使用策略淘汰数据块，并区分读写行为。", "每组维护访问顺序；命中后移到最近使用端，满组时淘汰最久未使用项，脏数据先写回。", "https://oj.shumeng.tech/p/CSP202412C", "数据结构"],
+
+      ["进阶题型与考场技巧", "递归下降与表达式解析", "202303-3《LDAP》", "输入包含括号和逻辑运算的条件表达式，根据表达式筛选对象。", "按括号和运算优先级递归解析；底层谓词返回集合，AND/OR/NOT 在集合上组合，避免用简单字符串切分。", "", "解析"],
+      ["进阶题型与考场技巧", "字符串哈希 / 重复判定", "202305-1《重复局面》", "持续记录局面并判断当前局面是否已出现。", "把局面规范化成字符串或序列键，用哈希集合查重；如果哈希压缩，需考虑碰撞或直接存原始键。", "", "字符串"],
+      ["进阶题型与考场技巧", "自动机与字符串计数", "202506-4《月票发行》", "统计满足特定子串或模式条件的字符串数量。", "把匹配进度作为自动机状态，再对长度和状态做 DP。普通 KMP 可做匹配，但计数所有构造通常还需状态转移和计数 DP。", "https://oj.shumeng.tech/p/CSP202506D", "字符串算法"],
+      ["进阶题型与考场技巧", "区间 gcd 与数论", "202503-4《集体锻炼》", "对所有区间的 gcd 相关贡献求和。", "枚举右端点并维护不同 gcd 的区间段；相同 gcd 的状态合并，贡献按题意乘端点并及时取模。", "https://oj.shumeng.tech/p/CSP202503D", "数论"],
+      ["进阶题型与考场技巧", "图连通性与割点思路", "202506-5《博物馆》", "关闭一个节点后，统计剩余连通块中可获得的最大攻略点数。", "小图可枚举关闭点后 BFS 求分量；大图转向割点/点双等连通性分析，且关闭点本身不可计入收益。", "https://oj.shumeng.tech/p/CSP202506E", "图论"],
+      ["进阶题型与考场技巧", "树上路径查询", "202509-4《造题计划（上）》", "查询树上两点路径的 mex，即路径上未出现的最小非负整数。", "LCA 用于还原路径，但不直接回答 mex；小数据可沿路径收集值后扫描，大数据需设计路径统计结构。", "https://oj.shumeng.tech/p/CSP202509D", "树"],
+      ["进阶题型与考场技巧", "逆操作与局部变换", "202512-3《图片解码》", "按密钥序列对图像局部块和整体执行旋转、翻转，要求恢复原图。", "按操作的逆序处理；先撤销整体变换，再撤销局部变换，并确保每一步使用正确的逆映射。", "", "逆向思维"],
+      ["进阶题型与考场技巧", "小数据暴力与部分分", "202506-5《博物馆》", "面对删点后的连通性问题，部分子任务规模较小。", "先按定义枚举删点并 BFS，得到正确基准解和部分分；再识别重复计算瓶颈，决定是否需要割点等高级结构。", "https://oj.shumeng.tech/p/CSP202506E", "解题策略"]
+    ];
+
+    const container = document.getElementById("content");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+    const toggle = document.getElementById("toggle");
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+
+    for (const [group, topic, problem, summary, approach, url, tag] of entries) {
+      let section = container.querySelector(`[data-group="${CSS.escape(group)}"]`);
+      if (!section) {
+        section = document.createElement("section");
+        section.className = "group";
+        section.dataset.group = group;
+        section.innerHTML = `<h2>${escapeHTML(group)}</h2><div class="cards"></div>`;
+        container.append(section);
+      }
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.search = `${topic} ${problem} ${summary} ${approach} ${tag}`.toLowerCase();
+      const link = url
+        ? `<div class="source-row"><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">打开公开题面入口 ↗</a></div>`
+        : "";
+      card.innerHTML = `
+        <h3>${escapeHTML(topic)} <span class="tag">${escapeHTML(tag)}</span></h3>
+        <p class="match">匹配真题：${escapeHTML(problem)}</p>
+        <details>
+          <summary>查看题目梗概、解题思路与答案要点</summary>
+          <div class="detail-grid">
+            <div class="detail-block"><b>题目梗概（改写）</b><p>${escapeHTML(summary)}</p></div>
+            <div class="detail-block"><b>参考思路与答案要点</b><p>${escapeHTML(approach)}</p></div>
+          </div>
+          ${link}
+        </details>`;
+      section.querySelector(".cards").append(card);
+    }
+
+    function filterCards() {
+      const q = search.value.trim().toLowerCase();
+      const selected = category.value;
+      let visible = 0;
+      for (const section of container.querySelectorAll(".group")) {
+        const groupVisible = !selected || section.dataset.group === selected;
+        let groupCount = 0;
+        for (const card of section.querySelectorAll(".card")) {
+          const show = groupVisible && (!q || card.dataset.search.includes(q));
+          card.hidden = !show;
+          if (show) groupCount++;
+        }
+        section.hidden = groupCount === 0;
+        visible += groupCount;
+      }
+      count.textContent = `显示 ${visible} / ${entries.length} 个考点`;
+      empty.style.display = visible ? "none" : "block";
+    }
+
+    search.addEventListener("input", filterCards);
+    category.addEventListener("change", filterCards);
+    toggle.addEventListener("click", () => {
+      const details = [...container.querySelectorAll(".card:not([hidden]) details")];
+      const expand = details.some(item => !item.open);
+      details.forEach(item => { item.open = expand; });
+      toggle.textContent = expand ? "全部折叠" : "全部展开";
+    });
+    filterCards();
+  </script>
+</body>
+</html>
